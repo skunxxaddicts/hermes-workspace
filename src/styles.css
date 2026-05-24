@@ -711,6 +711,96 @@ code {
 
 /* ── Hermes Workspace Themes ── */
 
+[data-theme='vexxa'] {
+  --theme-bg: #0b0b12;
+  --theme-sidebar: #0e0e16;
+  --theme-panel: #12121c;
+  --theme-card: #15151f;
+  --theme-card2: #1b1b28;
+  --theme-border: rgba(139, 92, 246, 0.24);
+  --theme-border-subtle: rgba(139, 92, 246, 0.12);
+  --theme-text: #f4f4f8;
+  --theme-muted: rgba(244, 244, 248, 0.56);
+  --theme-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.7);
+  --theme-shadow-2: 0 10px 28px rgba(0, 0, 0, 0.6);
+  --theme-shadow-3: 0 18px 54px rgba(0, 0, 0, 0.7);
+  --theme-glass: rgba(11, 11, 18, 0.88);
+  --theme-focus: #8b5cf6;
+  --theme-accent: #612bd3;
+  --theme-accent-secondary: #8b5cf6;
+  --theme-accent-subtle: rgba(97, 43, 211, 0.16);
+  --theme-accent-border: rgba(139, 92, 246, 0.4);
+  --theme-active: #7c3aed;
+  --theme-link: #a78bfa;
+  --theme-success: #34d399;
+  --theme-warning: #fbbf24;
+  --theme-danger: #f87171;
+  --theme-stripe: rgba(139, 92, 246, 0.05);
+  --theme-header-bg: #0e0e16;
+  --theme-header-border: rgba(139, 92, 246, 0.22);
+  --chat-user-bg: #1e1638;
+  --chat-user-border: rgba(139, 92, 246, 0.34);
+  --chat-user-foreground: #f4f4f8;
+  --chat-assistant-bg: #12121c;
+  --chat-assistant-border: rgba(139, 92, 246, 0.14);
+  --chat-assistant-foreground: #e8e8f0;
+  --composer-bg: #0e0e16;
+  --composer-border: rgba(139, 92, 246, 0.28);
+  --composer-placeholder: rgba(244, 244, 248, 0.4);
+  --tool-card-bg: #12121c;
+  --tool-card-border: rgba(139, 92, 246, 0.2);
+  --tool-card-title: #f4f4f8;
+  --tool-card-muted: rgba(244, 244, 248, 0.56);
+  --code-bg: #08080e;
+  --code-border: rgba(139, 92, 246, 0.18);
+  --theme-input: #15151f;
+}
+
+[data-theme='vexxa-light'] {
+  --theme-bg: #f7f6fb;
+  --theme-sidebar: #efedf6;
+  --theme-panel: #f4f2fa;
+  --theme-card: #ffffff;
+  --theme-card2: #f7f6fb;
+  --theme-border: rgba(97, 43, 211, 0.18);
+  --theme-border-subtle: rgba(97, 43, 211, 0.1);
+  --theme-text: #1a1426;
+  --theme-muted: rgba(26, 20, 38, 0.56);
+  --theme-shadow-1: 0 1px 2px rgba(60, 40, 120, 0.12);
+  --theme-shadow-2: 0 10px 28px rgba(60, 40, 120, 0.12);
+  --theme-shadow-3: 0 18px 54px rgba(60, 40, 120, 0.14);
+  --theme-glass: rgba(247, 246, 251, 0.9);
+  --theme-focus: #612bd3;
+  --theme-accent: #612bd3;
+  --theme-accent-secondary: #7c3aed;
+  --theme-accent-subtle: rgba(97, 43, 211, 0.1);
+  --theme-accent-border: rgba(97, 43, 211, 0.3);
+  --theme-active: #612bd3;
+  --theme-link: #6d28d9;
+  --theme-success: #059669;
+  --theme-warning: #d97706;
+  --theme-danger: #dc2626;
+  --theme-stripe: rgba(97, 43, 211, 0.04);
+  --theme-header-bg: #efedf6;
+  --theme-header-border: rgba(97, 43, 211, 0.18);
+  --chat-user-bg: #ede9fb;
+  --chat-user-border: rgba(97, 43, 211, 0.3);
+  --chat-user-foreground: #1a1426;
+  --chat-assistant-bg: #f4f2fa;
+  --chat-assistant-border: rgba(97, 43, 211, 0.12);
+  --chat-assistant-foreground: #1a1426;
+  --composer-bg: #ffffff;
+  --composer-border: rgba(97, 43, 211, 0.24);
+  --composer-placeholder: rgba(26, 20, 38, 0.4);
+  --tool-card-bg: #f4f2fa;
+  --tool-card-border: rgba(97, 43, 211, 0.18);
+  --tool-card-title: #1a1426;
+  --tool-card-muted: rgba(26, 20, 38, 0.56);
+  --code-bg: #f0eef8;
+  --code-border: rgba(97, 43, 211, 0.16);
+  --theme-input: #ffffff;
+}
+
 [data-theme='matrix'] {
   --theme-bg: #020804;
   --theme-sidebar: #030d06;

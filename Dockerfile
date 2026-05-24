@@ -9,19 +9,30 @@
 # Or pull pre-built:
 #   docker pull ghcr.io/outsourc-e/hermes-workspace:latest
 #
-FROM tianon/gosu:1.19-bookworm AS gosu_source
+FROM tianon/gosu:1.17-bookworm AS gosu_source
 # ─── build stage ─────────────────────────────────────────────────────────
 FROM node:22-slim AS build
 RUN corepack enable && apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
-# Install deps (cache-friendly: copy only manifests first)
-COPY package.json pnpm-lock.yaml* ./
-RUN pnpm install --frozen-lockfile
+# pnpm 11 runs a deps-status check before every `pnpm run` (verifyDepsBeforeRun).
+# On a fresh container that pre-run check re-triggers an install which re-hits the
+# build-script gate (ERR_PNPM_IGNORED_BUILDS, exit 1) and fails `pnpm build`.
+# Disable the pre-run verification so `pnpm build` uses node_modules as-installed.
+ENV npm_config_verify_deps_before_run=false
 
-# Copy sources and build
+# Install deps (cache-friendly: copy only manifests first)
+COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml* ./
+# pnpm 11 gates dependency build scripts (ERR_PNPM_IGNORED_BUILDS) and the
+# allow-list config isn't honored on fresh container installs. Let install
+# finish (deps are linked before the gate report), then explicitly rebuild the
+# web-critical native deps — explicit `pnpm rebuild` does not gate.
+RUN rm -f pnpm-lock.yaml && pnpm install --no-frozen-lockfile; pnpm rebuild esbuild unrs-resolver
+
+# Copy sources and build. Drop the repo lockfile that `COPY . .` brought back so
+# it can't mismatch the lockfile-free node_modules above.
 COPY . .
-RUN pnpm build
+RUN rm -f pnpm-lock.yaml && pnpm build
 
 # ─── runtime stage ────────────────────────────────────────────────────────
 FROM node:22-slim

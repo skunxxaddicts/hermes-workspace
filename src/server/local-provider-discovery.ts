@@ -169,6 +169,7 @@ async function probeAll(): Promise<void> {
  * Deduplicates concurrent probes.
  */
 export async function ensureDiscovery(): Promise<void> {
+  if (process.env.HERMES_DISABLE_LOCAL_DISCOVERY === '1') return
   if (Date.now() - lastProbeAll < PROBE_TTL_MS) return
   if (probePromise) return probePromise
   probePromise = probeAll().finally(() => {

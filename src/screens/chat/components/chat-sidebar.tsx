@@ -878,6 +878,13 @@ function ChatSidebarComponent({
       label: t('nav.profiles'),
       active: pathname === '/profiles',
     },
+    {
+      kind: 'link',
+      to: '/settings/hermes-agent',
+      icon: Settings01Icon,
+      label: 'Model',
+      active: pathname === '/settings/hermes-agent',
+    },
   ]
 
   const systemItems: Array<NavItemDef> = []

@@ -88,7 +88,11 @@ async function isClaudeAgentHealthy(port = 8642): Promise<boolean> {
 
 const config = defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const claudeApiUrl = env.CLAUDE_API_URL?.trim() || 'http://127.0.0.1:8642'
+  const claudeApiUrl =
+    env.CLAUDE_API_URL?.trim() ||
+    env.HERMES_API_URL?.trim() ||
+    'http://127.0.0.1:8642'
+  const claudeApiToken = env.CLAUDE_API_TOKEN || env.HERMES_API_TOKEN || ''
   // /api/connection-status is handled by the real route file at
   // src/routes/api/connection-status.ts; the dev server no longer
   // intercepts that path with a slim shortcut. See #285.
@@ -705,7 +709,7 @@ const config = defineConfig(({ mode, command }) => {
           )
           result = result.replace(
             /process\.env\.CLAUDE_API_TOKEN/g,
-            JSON.stringify(env.CLAUDE_API_TOKEN || ''),
+            JSON.stringify(claudeApiToken),
           )
           result = result.replace(
             /process\.env\.NODE_ENV/g,

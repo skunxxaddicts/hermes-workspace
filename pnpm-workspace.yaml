@@ -1,5 +1,8 @@
-allowBuilds:
-  electron: true
-  electron-winstaller: true
-  esbuild: true
-  unrs-resolver: true
+packages:
+  - .
+onlyBuiltDependencies:
+  - electron
+  - electron-winstaller
+  - esbuild
+  - unrs-resolver
+  - "@tailwindcss/oxide"

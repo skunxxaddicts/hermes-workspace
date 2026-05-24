@@ -370,7 +370,10 @@ export const Route = createFileRoute('/api/send-stream')({
           resolvedFriendlyId = sessionKey
         }
 
-        const workspaceScope = await loadWorkspaceCatalog().catch(() => null)
+        const workspaceScope =
+          process.env.HERMES_DISABLE_WORKSPACE_SCOPE === '1'
+            ? null
+            : await loadWorkspaceCatalog().catch(() => null)
         const scopedMessage = buildWorkspaceScopedTextMessage(
           getChatMessage(message, attachments),
           workspaceScope,
